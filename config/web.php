@@ -43,14 +43,22 @@ $config = [
             ],
         ],
         'db' => $db,
+<<<<<<< HEAD
         
+=======
+        /*
+>>>>>>> e71e839ee6046f03eff4b0eb62175c9d485e4091
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
             ],
         ],
+<<<<<<< HEAD
         
+=======
+        */
+>>>>>>> e71e839ee6046f03eff4b0eb62175c9d485e4091
     ],
     'params' => $params,
 ];
@@ -61,14 +69,22 @@ if (YII_ENV_DEV) {
     $config['modules']['debug'] = [
         'class' => 'yii\debug\Module',
         // uncomment the following to add your IP if you are not connecting from localhost.
+<<<<<<< HEAD
         'allowedIPs' => ['127.0.0.1', '::1'],
+=======
+        //'allowedIPs' => ['127.0.0.1', '::1'],
+>>>>>>> e71e839ee6046f03eff4b0eb62175c9d485e4091
     ];
 
     $config['bootstrap'][] = 'gii';
     $config['modules']['gii'] = [
         'class' => 'yii\gii\Module',
         // uncomment the following to add your IP if you are not connecting from localhost.
+<<<<<<< HEAD
         'allowedIPs' => ['127.0.0.1', '::1'],
+=======
+        //'allowedIPs' => ['127.0.0.1', '::1'],
+>>>>>>> e71e839ee6046f03eff4b0eb62175c9d485e4091
     ];
 }
 
