@@ -2,39 +2,33 @@
 
 namespace app\controllers;
 
+use Yii;
 use app\models\Rental;
 use app\models\RentalSearch;
-use yii\web\Controller;
-use yii\web\NotFoundHttpException;
+use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
+use yii\web\Controller;
+use yii\web\ForbiddenHttpException;
+use yii\web\NotFoundHttpException;
 
-/**
- * RentalController implements the CRUD actions for Rental model.
- */
 class RentalController extends Controller
 {
-    /**
-     * @inheritDoc
-     */
     public function behaviors()
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    ['allow' => true, 'roles' => ['@']], // только авторизованные
                 ],
-            ]
-        );
+            ],
+            'verbs' => [
+                'class' => VerbFilter::class,
+                'actions' => ['delete' => ['POST']],
+            ],
+        ];
     }
 
-    /**
-     * Lists all Rental models.
-     * @return mixed
-     */
     public function actionIndex()
     {
         $searchModel = new RentalSearch();
@@ -46,68 +40,46 @@ class RentalController extends Controller
         ]);
     }
 
-    /**
-     * Displays a single Rental model.
-     * @param int $id ID
-     * @return mixed
-     * @throws NotFoundHttpException if the model cannot be found
-     */
     public function actionView($id)
     {
-        return $this->render('view', [
-            'model' => $this->findModel($id),
-        ]);
+        return $this->render('view', ['model' => $this->findModel($id)]);
     }
 
-    /**
-     * Creates a new Rental model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return mixed
-     */
     public function actionCreate()
     {
         $model = new Rental();
+        $model->bike_id = $this->request->get('bike_id');
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
+        if ($model->load($this->request->post())) {
+            if (!Yii::$app->user->identity->isAdmin()) {
+                $model->user_id = Yii::$app->user->id;
+                $model->status_id = 1; // «Активно»
+            }
+            if ($model->save()) {
+                Yii::$app->session->setFlash('success', 'Заявка на аренду успешно создана.');
                 return $this->redirect(['view', 'id' => $model->id]);
             }
-        } else {
-            $model->loadDefaultValues();
         }
 
-        return $this->render('create', [
-            'model' => $model,
-        ]);
+        return $this->render('create', ['model' => $model]);
     }
 
-    /**
-     * Updates an existing Rental model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id ID
-     * @return mixed
-     * @throws NotFoundHttpException if the model cannot be found
-     */
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load($this->request->post())) {
+            if (!Yii::$app->user->identity->isAdmin()) {
+                $model->user_id = Yii::$app->user->id;
+            }
+            if ($model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
 
-        return $this->render('update', [
-            'model' => $model,
-        ]);
+        return $this->render('update', ['model' => $model]);
     }
 
-    /**
-     * Deletes an existing Rental model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return mixed
-     * @throws NotFoundHttpException if the model cannot be found
-     */
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
@@ -115,19 +87,19 @@ class RentalController extends Controller
         return $this->redirect(['index']);
     }
 
-    /**
-     * Finds the Rental model based on its primary key value.
-     * If the model is not found, a 404 HTTP exception will be thrown.
-     * @param int $id ID
-     * @return Rental the loaded model
-     * @throws NotFoundHttpException if the model cannot be found
-     */
+    // находит заявку и не пускает к чужой (view, update, delete)
     protected function findModel($id)
     {
-        if (($model = Rental::findOne($id)) !== null) {
-            return $model;
+        $model = Rental::findOne($id);
+
+        if ($model === null) {
+            throw new NotFoundHttpException('Заявка не найдена.');
         }
 
-        throw new NotFoundHttpException('The requested page does not exist.');
+        if (!Yii::$app->user->identity->isAdmin() && $model->user_id != Yii::$app->user->id) {
+            throw new ForbiddenHttpException('Это чужая заявка.');
+        }
+
+        return $model;
     }
 }

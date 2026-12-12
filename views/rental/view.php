@@ -27,15 +27,27 @@ $this->params['breadcrumbs'][] = $this->title;
     </p>
 
     <?= DetailView::widget([
-        'model' => $model,
-        'attributes' => [
-            'id',
-            'user_id',
-            'bike_id',
-            'start_time',
-            'end_time',
-            'status_id',
+    'model' => $model,
+    'attributes' => [
+        'id',
+        [
+            'attribute' => 'user_id',
+            'label' => 'Пользователь',
+            'value' => $model->user->email,
         ],
-    ]) ?>
+        [
+            'attribute' => 'bike_id',
+            'label' => 'Велосипед',
+            'value' => $model->bike->name,
+        ],
+        'start_time',
+        'end_time',
+        [
+            'attribute' => 'status_id',
+            'label' => 'Статус',
+            'value' => $model->status->status,
+        ],
+    ],
+]) ?>
 
 </div>

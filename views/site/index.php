@@ -14,7 +14,7 @@ $this->title = 'Аренда электровелосипедов и эко-тр
             <h1 class="display-4">Арендуйте электровелосипед и откройте эко-тропы</h1>
             <p class="lead">Готовые маршруты по живописным местам и надёжная техника для комфортной поездки.</p>
             <div class="hero-actions mt-4">
-                <?= Html::a('Арендовать электровелосипед', ['/site/rent'], ['class' => 'btn btn-lg btn-primary-action']) ?>
+                <?= Html::a('Арендовать электровелосипед', ['/rental/index'], ['class' => 'btn btn-lg btn-primary-action']) ?>
                 <?= Html::a('Маршруты', ['/site/route'], ['class' => 'btn btn-lg btn-secondary-action']) ?>
             </div>
         </div>
@@ -43,7 +43,7 @@ $this->title = 'Аренда электровелосипедов и эко-тр
                     <div class="feature-box h-100">
                         <h3 class="h5">Всё включено в аренду</h3>
                         <p>Выдаём заряженный велосипед, шлем, замок и подскажем настройки перед стартом.</p>
-                        <?= Html::a('Условия аренды', ['/site/rent'], ['class' => 'btn btn-outline-secondary mt-auto']) ?>
+                        <?= Html::a('Арендовать', ['/rental/create'], ['class' => 'btn btn-outline-secondary btn-block']) ?>
                     </div>
                 </div>
             </div>
@@ -54,31 +54,31 @@ $this->title = 'Аренда электровелосипедов и эко-тр
             <div class="row g-4">
                 <div class="col-lg-4">
                     <div class="card route-card h-100">
-                        <img src="<?= Url::to('@web/images/route-1.jpg') ?>" class="card-img-top route-card-img" alt="Лесной маршрут">
+                        <img src="<?= Url::to('@web/images/route1.jpg') ?>" class="card-img-top route-card-img" alt="Городской парк">
                         <div class="card-body d-flex flex-column">
-                            <h3 class="h5 card-title">Сосновая тропа — 18 км</h3>
-                            <p class="card-text">Спокойный маршрут по лесным дорожкам для прогулки в комфортном темпе.</p>
-                            <?= Html::a('Подробнее', ['/site/route'], ['class' => 'btn btn-primary-action mt-auto']) ?>
+                            <h3 class="h5 card-title">Городской парк — 12 км</h3>
+                            <p class="card-text">Спокойная прогулка по аллеям и набережной. Подходит для первого раза и для всей семьи.</p>
+                            <?= Html::a('Арендовать велосипед', ['/rental/create'], ['class' => 'btn btn-primary-action btn-block mt-auto']) ?>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4">
                     <div class="card route-card h-100">
-                        <img src="<?= Url::to('@web/images/route-2.jpg') ?>" class="card-img-top route-card-img" alt="Маршрут по холмам">
+                        <img src="<?= Url::to('@web/images/route3.jpg') ?>" class="card-img-top route-card-img" alt="Вдоль реки">
                         <div class="card-body d-flex flex-column">
-                            <h3 class="h5 card-title">Холмы и смотровые — 32 км</h3>
-                            <p class="card-text">Маршрут с подъёмами, где электромотор помогает ехать ровно и без перегрузки.</p>
-                            <?= Html::a('Подробнее', ['/site/route'], ['class' => 'btn btn-primary-action mt-auto']) ?>
+                            <h3 class="h5 card-title">Вдоль реки — 25 км</h3>
+                            <p class="card-text">Ровная дорога с видами на воду, мостами и удобными местами для отдыха и фото.</p>
+                            <?= Html::a('Арендовать велосипед', ['/rental/create'], ['class' => 'btn btn-primary-action btn-block mt-auto']) ?>
                         </div>
                     </div>
                 </div>
                 <div class="col-lg-4">
                     <div class="card route-card h-100">
-                        <img src="<?= Url::to('@web/images/route-3.jpg') ?>" class="card-img-top route-card-img" alt="Маршрут вдоль реки">
+                        <img src="<?= Url::to('@web/images/route2.jpg') ?>" class="card-img-top route-card-img" alt="Лесная тропа">
                         <div class="card-body d-flex flex-column">
-                            <h3 class="h5 card-title">Берег и каньон — 45 км</h3>
-                            <p class="card-text">Длинный маршрут на целый день с видами на воду и природные участки.</p>
-                            <?= Html::a('Подробнее', ['/site/route'], ['class' => 'btn btn-primary-action mt-auto']) ?>
+                            <h3 class="h5 card-title">Лесная тропа — 18 км</h3>
+                            <p class="card-text">Грунтовые дорожки, небольшие подъёмы и свежий воздух. Электропривод поможет на склонах.</p>
+                            <?= Html::a('Арендовать велосипед', ['/rental/create'], ['class' => 'btn btn-primary-action btn-block mt-auto']) ?>
                         </div>
                     </div>
                 </div>

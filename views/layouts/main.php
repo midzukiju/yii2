@@ -31,7 +31,7 @@ AppAsset::register($this);
         'brandLabel' => 'ЭлектроДрайв',
         'brandUrl' => Yii::$app->homeUrl,
         'options' => [
-            'class' => 'navbar navbar-expand-md navbar-dark custom-navbar fixed-top',
+            'class' => 'navbar navbar-expand-lg navbar-dark custom-navbar fixed-top'
         ],
     ]);
     echo Nav::widget([
@@ -40,8 +40,22 @@ AppAsset::register($this);
             ['label' => 'Главная', 'url' => ['/site/index']],
             ['label' => 'Каталог', 'url' => ['/site/catalog']],
             ['label' => 'Маршруты', 'url' => ['/site/route']],
-            ['label' => 'Аренда', 'url' => ['/site/rent']],
+            ['label' => 'Аренда', 'url' => ['/rental/index']],
             ['label' => 'Контакты', 'url' => ['/site/contact']],
+            ['label' => 'Админ-панель', 'url' => ['/admin/index'], 'visible' => !Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin()],
+            ['label' => 'Регистрация', 'url' => ['/site/signup'], 'visible' => Yii::$app->user->isGuest],
+            Yii::$app->user->isGuest ? (
+                ['label' => 'Войти', 'url' => ['/site/login']]
+            ) : (
+                '<li>'
+                . Html::beginForm(['/site/logout'], 'post', ['class' => 'form-inline'])
+                . Html::submitButton(
+                    'Выйти (' . Yii::$app->user->identity->email . ')',
+                    ['class' => 'btn btn-link logout']
+                )
+                . Html::endForm()
+                . '</li>'
+            )
             
         ],
     ]);
@@ -51,8 +65,26 @@ AppAsset::register($this);
 
 <main role="main" class="flex-shrink-0">
     <div class="container">
+    <?php
+        $links = $this->params['breadcrumbs'] ?? [];
+
+        // разделы админ-панели
+        $adminControllers = ['user', 'bike', 'bike-type', 'bike-status', 'rental-status', 'role', 'rental'];
+
+        $alreadyHas = $links && is_array($links[0]) && ($links[0]['label'] ?? '') === 'Админ-панель';
+
+        if (
+            in_array(Yii::$app->controller->id, $adminControllers)
+            && !Yii::$app->user->isGuest
+            && Yii::$app->user->identity->isAdmin()
+            && !$alreadyHas
+        ) {
+            array_unshift($links, ['label' => 'Админ-панель', 'url' => ['/admin/index']]);
+        }
+        ?>
         <?= Breadcrumbs::widget([
-            'links' => isset($this->params['breadcrumbs']) ? $this->params['breadcrumbs'] : [],
+            'homeLink' => ['label' => 'Главная', 'url' => ['/site/index']],
+            'links' => $links,
         ]) ?>
         <?= Alert::widget() ?>
         <?= $content ?>

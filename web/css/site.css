@@ -187,3 +187,156 @@ a.desc:after {
 .nav > li > form > button.logout:focus {
     outline: none;
 }
+
+.navbar .nav-link { white-space: nowrap; padding: .5rem .65rem; }
+@media (min-width: 992px) {
+    .navbar > .container { flex-wrap: nowrap; }
+}
+
+/* карточка входа и регистрации */
+.auth-card {
+    max-width: 440px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 16px;
+    padding: 32px 36px;
+    box-shadow: 0 8px 30px rgba(3, 53, 11, .15);
+}
+.auth-card h1 {
+    font-size: 1.8rem;
+    text-align: center;
+    color: #03350b;
+    margin-bottom: 6px;
+}
+.auth-card .auth-sub {
+    text-align: center;
+    color: #03350b;
+    margin-bottom: 24px;
+}
+.auth-card .form-control {
+    border-radius: 10px;
+    padding: 10px 14px;
+    height: auto;
+}
+.auth-card .form-control:focus {
+    border-color: #1b7a2f;
+    box-shadow: 0 0 0 .2rem rgba(27, 122, 47, .2);
+}
+.auth-card .btn-auth {
+    width: 100%;
+    background: #1b7a2f;
+    border: 0;
+    color: #fff;
+    border-radius: 10px;
+    padding: 11px;
+    font-weight: 600;
+}
+.auth-card .btn-auth:hover { background: #03350b; }
+.auth-card .auth-link {
+    text-align: center;
+    margin: 18px 0 0;
+    color: #03350b;
+}
+.auth-card .auth-link a { color: #1b7a2f; font-weight: 600; }
+
+/* страница аренды */
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.page-head h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #03350b;
+}
+.btn-new {
+    width: auto !important;
+    padding: 10px 22px !important;
+    text-decoration: none;
+}
+
+.table-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 8px 8px 0;
+    box-shadow: 0 8px 30px rgba(3, 53, 11, .12);
+    overflow-x: auto;
+}
+.rental-table {
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.rental-table thead th {
+    border: 0;
+    background: #eef6ef;
+    color: #03350b;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: 14px 16px;
+    white-space: nowrap;
+}
+.rental-table thead th:first-child { border-radius: 10px 0 0 10px; }
+.rental-table thead th:last-child  { border-radius: 0 10px 10px 0; }
+.rental-table thead th a { color: #03350b; text-decoration: none; }
+.rental-table tbody td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-top: 1px solid #edf2ee;
+    background: #fff !important;
+}
+.rental-table tbody tr:hover td { background: #f6fbf7 !important; }
+.rental-table .bike-name { font-weight: 600; color: #03350b; }
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 600;
+}
+.badge-on  { background: #d7f0dc; color: #1b7a2f; }
+.badge-off { background: #e9ecef; color: #6c757d; }
+
+.actions-cell { white-space: nowrap; text-align: right; }
+.actions-cell a {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    color: #1b7a2f;
+}
+.actions-cell a:hover { background: #e3f3e6; }
+
+.table-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 16px;
+    color: #6c757d;
+    font-size: .9rem;
+}
+.table-foot .pagination { margin: 0; }
+.table-foot .page-link { color: #1b7a2f; }
+.table-foot .page-item.active .page-link {
+    background: #1b7a2f;
+    border-color: #1b7a2f;
+    color: #fff;
+}
+
+.breadcrumb-item a,
+.breadcrumb-item a:hover {
+    color: #6c757d;
+}
+.breadcrumb-item a:hover {
+    color: #03350b;
+    text-decoration: none;
+}
+

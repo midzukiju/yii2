@@ -2,6 +2,7 @@
 
 namespace app\models;
 
+use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\models\Rental;
@@ -56,14 +57,21 @@ class RentalSearch extends Rental
             return $dataProvider;
         }
 
+        // Фильтрация по роли
+        $currentUser = Yii::$app->user->identity;
+        if ($currentUser && !$currentUser->isAdmin()) {
+            // Обычный пользователь видит только свои заявки
+            $query->andWhere(['user_id' => $currentUser->id]);
+        }
+
         // grid filtering conditions
         $query->andFilterWhere([
             'id' => $this->id,
             'user_id' => $this->user_id,
             'bike_id' => $this->bike_id,
+            'status_id' => $this->status_id,
             'start_time' => $this->start_time,
             'end_time' => $this->end_time,
-            'status_id' => $this->status_id,
         ]);
 
         return $dataProvider;

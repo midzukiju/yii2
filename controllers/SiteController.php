@@ -141,4 +141,20 @@ class SiteController extends Controller
     {
         return $this->render('about');
     }
+
+    public function actionSignup()
+{
+    $model = new \app\models\SignupForm();
+
+    if ($model->load(Yii::$app->request->post())) {
+        $user = $model->signup();
+        if ($user) {
+            Yii::$app->user->login($user);
+            return $this->goHome();
+        }
+    }
+
+    return $this->render('signup', ['model' => $model]);
+}
+
 }

@@ -7,6 +7,8 @@ use app\models\UserSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use app\models\Role;
+use yii\helpers\ArrayHelper;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -76,8 +78,11 @@ class UserController extends Controller
             $model->loadDefaultValues();
         }
 
+        $roles = ArrayHelper::map(Role::find()->all(), 'id', 'name');
+
         return $this->render('create', [
             'model' => $model,
+            'roles' => $roles,
         ]);
     }
 
@@ -96,8 +101,11 @@ class UserController extends Controller
             return $this->redirect(['view', 'id' => $model->id]);
         }
 
+        $roles = ArrayHelper::map(Role::find()->all(), 'id', 'name');
+
         return $this->render('update', [
             'model' => $model,
+            'roles' => $roles,
         ]);
     }
 
