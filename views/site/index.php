@@ -14,7 +14,7 @@ $this->title = 'Аренда электровелосипедов и эко-тр
             <h1 class="display-4">Арендуйте электровелосипед и откройте эко-тропы</h1>
             <p class="lead">Готовые маршруты по живописным местам и надёжная техника для комфортной поездки.</p>
             <div class="hero-actions mt-4">
-                <?= Html::a('Арендовать электровелосипед', ['/rental/index'], ['class' => 'btn btn-lg btn-primary-action']) ?>
+            <?= Html::a('Арендовать электровелосипед', ['/rental/create'], ['class' => 'btn btn-lg btn-primary-action pulse-button']) ?>
                 <?= Html::a('Маршруты', ['/site/route'], ['class' => 'btn btn-lg btn-secondary-action']) ?>
             </div>
         </div>
